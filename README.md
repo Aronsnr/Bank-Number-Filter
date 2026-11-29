@@ -1,14 +1,33 @@
-# Hide Bank Quantity
+# Bank Number Filter
 
-A RuneLite plugin that hides the quantity numbers drawn on top of items in the bank,
-so you can actually see the item icons.
+A RuneLite plugin that hides quantity numbers displayed on bank items when the stack quantity is below 2.
 
-## Settings
-- **Only listed items** – off (default): hide the number on every bank item.
-  On: only hide it on the items in the list below.
-- **Items** – comma-separated item names, `*` wildcards allowed (e.g. `Coins, *rune, Shark`).
+## Functionality
+
+The plugin automatically hides quantity numbers according to the following rules:
+
+| Item quantity | Display |
+|---|---|
+| 0 | Hidden |
+| 1 | Hidden |
+| 2 | Visible |
+| 3+ | Visible |
+
+## Features
+
+- Automatically updates when opening the bank.
+- Updates when switching bank tabs.
+- Updates when searching or changing bank contents.
+- Restores quantity numbers when the plugin is disabled.
 
 ## Running it
-1. Open this folder in IntelliJ IDEA (Java 11+ JDK).
-2. Run `./gradlew run` (or run `HideBankQuantityPluginTest` from `src/test`).
-3. Log in following https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts
+
+1. Open the project in IntelliJ IDEA.
+2. Make sure you have Java 11 or newer installed.
+3. Run `./gradlew run` (Windows: `gradlew.bat run`).
+
+## Credits and License
+
+Heavily based on the original Hide Bank Quantity plugin by Tyler Stephens.
+
+Licensed under the BSD 2-Clause License. See `LICENSE` for details.
